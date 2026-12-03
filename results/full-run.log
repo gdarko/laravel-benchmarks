@@ -1,0 +1,283 @@
+mode=throughput tag=stock stacks=rust go php-octane php-frankenphp php-fpm endpoints=hello post list vote page conc=64 duration=30s runs=3 knobs: FPM_CHILDREN= OCTANE_WORKERS=auto OCTANE_MAX_REQUESTS=500 RUST_DB_MAX_CONNECTIONS=10 GO_DB_MAX_CONNECTIONS=10 DB_PERSISTENT= PHP_JIT= FRANKENPHP_THREADS=
+rust        hello  run 1      58175 req/s  p50    1.07 ms  p99    2.22 ms  ok 100.00%  non-2xx 0  errors 0
+rust        hello  run 2      58260 req/s  p50    1.07 ms  p99    2.20 ms  ok 100.00%  non-2xx 0  errors 0
+rust        hello  run 3      58231 req/s  p50    1.07 ms  p99    2.20 ms  ok 100.00%  non-2xx 0  errors 0
+rust        post   run 1      25601 req/s  p50    2.41 ms  p99    3.99 ms  ok 100.00%  non-2xx 0  errors 0
+rust        post   run 2      25630 req/s  p50    2.41 ms  p99    4.08 ms  ok 100.00%  non-2xx 0  errors 0
+rust        post   run 3      25516 req/s  p50    2.42 ms  p99    4.05 ms  ok 100.00%  non-2xx 0  errors 0
+rust        list   run 1       9436 req/s  p50    6.55 ms  p99   10.39 ms  ok 100.00%  non-2xx 0  errors 0
+rust        list   run 2       9514 req/s  p50    6.49 ms  p99   10.42 ms  ok 100.00%  non-2xx 0  errors 0
+rust        list   run 3       9274 req/s  p50    6.68 ms  p99   10.61 ms  ok 100.00%  non-2xx 0  errors 0
+rust        vote   run 1       9017 req/s  p50    6.83 ms  p99    9.89 ms  ok 100.00%  non-2xx 0  errors 0
+rust        vote   run 2       8599 req/s  p50    6.96 ms  p99   13.52 ms  ok 100.00%  non-2xx 0  errors 0
+rust        vote   run 3       8069 req/s  p50    7.79 ms  p99   14.24 ms  ok 100.00%  non-2xx 0  errors 0
+rust        page   run 1       5759 req/s  p50   10.79 ms  p99   16.44 ms  ok 100.00%  non-2xx 0  errors 0
+rust        page   run 2       5743 req/s  p50   10.83 ms  p99   16.23 ms  ok 100.00%  non-2xx 0  errors 0
+rust        page   run 3       5717 req/s  p50   10.86 ms  p99   16.43 ms  ok 100.00%  non-2xx 0  errors 0
+go          hello  run 1      44340 req/s  p50    0.86 ms  p99    7.75 ms  ok 100.00%  non-2xx 0  errors 0
+go          hello  run 2      44587 req/s  p50    0.84 ms  p99    7.89 ms  ok 100.00%  non-2xx 0  errors 0
+go          hello  run 3      44670 req/s  p50    0.84 ms  p99    7.98 ms  ok 100.00%  non-2xx 0  errors 0
+go          post   run 1      20771 req/s  p50    2.39 ms  p99   11.03 ms  ok 100.00%  non-2xx 0  errors 0
+go          post   run 2      20828 req/s  p50    2.38 ms  p99   10.97 ms  ok 100.00%  non-2xx 0  errors 0
+go          post   run 3      21037 req/s  p50    2.35 ms  p99   10.98 ms  ok 100.00%  non-2xx 0  errors 0
+go          list   run 1       4920 req/s  p50   11.29 ms  p99   37.22 ms  ok 100.00%  non-2xx 0  errors 0
+go          list   run 2       4943 req/s  p50   11.23 ms  p99   37.16 ms  ok 100.00%  non-2xx 0  errors 0
+go          list   run 3       4894 req/s  p50   11.35 ms  p99   37.47 ms  ok 100.00%  non-2xx 0  errors 0
+go          vote   run 1       7663 req/s  p50    7.20 ms  p99   24.82 ms  ok 100.00%  non-2xx 0  errors 0
+go          vote   run 2       7156 req/s  p50    7.53 ms  p99   30.13 ms  ok 100.00%  non-2xx 0  errors 0
+go          vote   run 3       6676 req/s  p50    7.68 ms  p99   41.26 ms  ok 100.00%  non-2xx 0  errors 0
+go          page   run 1       3474 req/s  p50   16.15 ms  p99   52.42 ms  ok 100.00%  non-2xx 0  errors 0
+go          page   run 2       3475 req/s  p50   16.19 ms  p99   52.27 ms  ok 100.00%  non-2xx 0  errors 0
+go          page   run 3       3466 req/s  p50   16.20 ms  p99   52.34 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  hello  run 1       3475 req/s  p50   17.94 ms  p99   33.46 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  hello  run 2       3494 req/s  p50   17.85 ms  p99   33.38 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  hello  run 3       3480 req/s  p50   17.95 ms  p99   33.00 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  post   run 1       1968 req/s  p50   31.40 ms  p99   47.21 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  post   run 2       1975 req/s  p50   31.31 ms  p99   46.32 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  post   run 3       1977 req/s  p50   31.28 ms  p99   46.62 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  list   run 1        439 req/s  p50  142.93 ms  p99  170.68 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  list   run 2        438 req/s  p50  143.08 ms  p99  169.48 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  list   run 3        438 req/s  p50  143.07 ms  p99  169.10 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  vote   run 1       1510 req/s  p50   40.99 ms  p99   62.53 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  vote   run 2       1444 req/s  p50   41.58 ms  p99   85.60 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  vote   run 3       1539 req/s  p50   40.42 ms  p99   65.33 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  page   run 1        894 req/s  p50   69.63 ms  p99   91.00 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  page   run 2        892 req/s  p50   69.79 ms  p99   90.64 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  page   run 3        893 req/s  p50   69.69 ms  p99   91.04 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp hello  run 1       1437 req/s  p50   43.49 ms  p99   63.04 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp hello  run 2       1439 req/s  p50   43.40 ms  p99   63.19 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp hello  run 3       1437 req/s  p50   43.46 ms  p99   63.95 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp post   run 1        357 req/s  p50  175.87 ms  p99  202.26 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp post   run 2        358 req/s  p50  175.79 ms  p99  199.49 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp post   run 3        358 req/s  p50  175.48 ms  p99  201.89 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp list   run 1        214 req/s  p50  298.83 ms  p99  323.34 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp list   run 2        214 req/s  p50  298.53 ms  p99  324.50 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp list   run 3        214 req/s  p50  298.39 ms  p99  325.09 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp vote   run 1        339 req/s  p50  186.10 ms  p99  211.71 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp vote   run 2        342 req/s  p50  184.81 ms  p99  208.48 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp vote   run 3        342 req/s  p50  184.59 ms  p99  207.02 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp page   run 1        286 req/s  p50  221.47 ms  p99  247.21 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp page   run 2        285 req/s  p50  221.60 ms  p99  248.25 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp page   run 3        286 req/s  p50  221.06 ms  p99  244.99 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     hello  run 1       1696 req/s  p50   36.36 ms  p99   55.86 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     hello  run 2       1697 req/s  p50   36.40 ms  p99   56.45 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     hello  run 3       1699 req/s  p50   36.36 ms  p99   56.31 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     post   run 1        424 req/s  p50  149.10 ms  p99  181.40 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     post   run 2        424 req/s  p50  149.22 ms  p99  181.23 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     post   run 3        423 req/s  p50  149.56 ms  p99  181.93 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     list   run 1        250 req/s  p50  253.87 ms  p99  300.70 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     list   run 2        250 req/s  p50  253.74 ms  p99  301.14 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     list   run 3        251 req/s  p50  253.67 ms  p99  299.93 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     vote   run 1        413 req/s  p50  153.52 ms  p99  183.97 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     vote   run 2        413 req/s  p50  153.09 ms  p99  184.05 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     vote   run 3        413 req/s  p50  153.20 ms  p99  182.88 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     page   run 1        335 req/s  p50  189.15 ms  p99  225.23 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     page   run 2        337 req/s  p50  188.47 ms  p99  224.53 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     page   run 3        336 req/s  p50  188.45 ms  p99  225.92 ms  ok 100.00%  non-2xx 0  errors 0
+mode=rate tag=stock stacks=rust go php-octane php-frankenphp php-fpm endpoints=hello post list vote page conc=64 duration=30s runs=3 knobs: FPM_CHILDREN= OCTANE_WORKERS=auto OCTANE_MAX_REQUESTS=500 RUST_DB_MAX_CONNECTIONS=10 GO_DB_MAX_CONNECTIONS=10 DB_PERSISTENT= PHP_JIT= FRANKENPHP_THREADS=
+rust        hello  run 1       1000 req/s  p50    0.60 ms  p99    1.02 ms  ok 100.00%  non-2xx 0  errors 0
+rust        post   run 1        300 req/s  p50    1.18 ms  p99    2.00 ms  ok 100.00%  non-2xx 0  errors 0
+rust        list   run 1        150 req/s  p50    2.33 ms  p99    3.71 ms  ok 100.00%  non-2xx 0  errors 0
+rust        vote   run 1        300 req/s  p50    2.14 ms  p99    3.86 ms  ok 100.00%  non-2xx 0  errors 0
+rust        page   run 1        200 req/s  p50    2.68 ms  p99    4.44 ms  ok 100.00%  non-2xx 0  errors 0
+go          hello  run 1       1000 req/s  p50    0.64 ms  p99    1.17 ms  ok 100.00%  non-2xx 0  errors 0
+go          post   run 1        300 req/s  p50    1.25 ms  p99    2.02 ms  ok 100.00%  non-2xx 0  errors 0
+go          list   run 1        150 req/s  p50    3.02 ms  p99    4.74 ms  ok 100.00%  non-2xx 0  errors 0
+go          vote   run 1        300 req/s  p50    2.32 ms  p99    4.15 ms  ok 100.00%  non-2xx 0  errors 0
+go          page   run 1        200 req/s  p50    3.43 ms  p99    5.54 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  hello  run 1       1000 req/s  p50    1.41 ms  p99    3.11 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  post   run 1        300 req/s  p50    4.65 ms  p99    7.29 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  list   run 1        150 req/s  p50   11.94 ms  p99   21.87 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  vote   run 1        300 req/s  p50    6.35 ms  p99   17.85 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  page   run 1        200 req/s  p50    9.33 ms  p99   13.65 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp hello  run 1       1000 req/s  p50    2.55 ms  p99    8.39 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp post   run 1        300 req/s  p50   14.55 ms  p99   36.21 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp list   run 1        150 req/s  p50   25.62 ms  p99   40.27 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp vote   run 1        300 req/s  p50   16.94 ms  p99   37.86 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp page   run 1        200 req/s  p50   18.59 ms  p99   35.35 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     hello  run 1       1000 req/s  p50    2.22 ms  p99    5.48 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     post   run 1        300 req/s  p50   13.49 ms  p99   30.87 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     list   run 1        150 req/s  p50   24.03 ms  p99   35.45 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     vote   run 1        300 req/s  p50   15.46 ms  p99  123.37 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     page   run 1        200 req/s  p50   18.19 ms  p99   30.85 ms  ok 100.00%  non-2xx 0  errors 0
+mode=coldstart tag=stock stacks=rust go php-octane php-frankenphp php-fpm endpoints=hello post list vote page conc=64 duration=30s runs=3 knobs: FPM_CHILDREN= OCTANE_WORKERS=auto OCTANE_MAX_REQUESTS=500 RUST_DB_MAX_CONNECTIONS=10 GO_DB_MAX_CONNECTIONS=10 DB_PERSISTENT= PHP_JIT= FRANKENPHP_THREADS=
+212
+237
+201
+253
+215
+239
+219
+235
+184
+232
+210
+236
+231
+233
+234
+172
+218
+222
+223
+236
+810
+792
+785
+795
+771
+814
+786
+752
+823
+782
+407
+412
+407
+392
+431
+426
+410
+392
+415
+395
+388
+425
+402
+383
+412
+397
+434
+400
+409
+434
+mode=throughput tag=tuned stacks=php-fpm endpoints=hello post list vote page conc=64 duration=30s runs=3 knobs: FPM_CHILDREN=16 OCTANE_WORKERS=auto OCTANE_MAX_REQUESTS=500 RUST_DB_MAX_CONNECTIONS=10 GO_DB_MAX_CONNECTIONS=10 DB_PERSISTENT=1 PHP_JIT=tracing FRANKENPHP_THREADS=
+php-fpm     hello  run 1       1730 req/s  p50   35.67 ms  p99   55.21 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     hello  run 2       1738 req/s  p50   35.44 ms  p99   54.62 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     hello  run 3       1736 req/s  p50   35.57 ms  p99   54.55 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     post   run 1        994 req/s  p50   62.80 ms  p99   88.85 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     post   run 2        988 req/s  p50   63.28 ms  p99   89.05 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     post   run 3       1001 req/s  p50   62.42 ms  p99   88.25 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     list   run 1        425 req/s  p50  148.17 ms  p99  187.64 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     list   run 2        425 req/s  p50  147.93 ms  p99  187.91 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     list   run 3        425 req/s  p50  147.99 ms  p99  188.70 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     vote   run 1        983 req/s  p50   63.40 ms  p99   87.36 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     vote   run 2        956 req/s  p50   63.82 ms  p99  122.11 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     vote   run 3        979 req/s  p50   63.64 ms  p99   87.87 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     page   run 1        642 req/s  p50   97.48 ms  p99  127.14 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     page   run 2        641 req/s  p50   97.68 ms  p99  127.34 ms  ok 100.00%  non-2xx 0  errors 0
+php-fpm     page   run 3        641 req/s  p50   97.63 ms  p99  128.00 ms  ok 100.00%  non-2xx 0  errors 0
+mode=throughput tag=tuned stacks=php-frankenphp endpoints=hello post list vote page conc=64 duration=30s runs=3 knobs: FPM_CHILDREN= OCTANE_WORKERS=auto OCTANE_MAX_REQUESTS=500 RUST_DB_MAX_CONNECTIONS=10 GO_DB_MAX_CONNECTIONS=10 DB_PERSISTENT=1 PHP_JIT=tracing FRANKENPHP_THREADS=16
+php-frankenphp hello  run 1       1595 req/s  p50   38.67 ms  p99   74.46 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp hello  run 2       1596 req/s  p50   38.66 ms  p99   74.27 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp hello  run 3       1599 req/s  p50   38.53 ms  p99   73.96 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp post   run 1        907 req/s  p50   68.86 ms  p99   98.83 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp post   run 2        909 req/s  p50   68.38 ms  p99   99.00 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp post   run 3        888 req/s  p50   70.23 ms  p99  101.69 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp list   run 1        327 req/s  p50  192.98 ms  p99  242.13 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp list   run 2        329 req/s  p50  191.64 ms  p99  240.04 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp list   run 3        329 req/s  p50  191.86 ms  p99  237.75 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp vote   run 1        872 req/s  p50   71.53 ms  p99  100.38 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp vote   run 2        846 req/s  p50   73.68 ms  p99  103.32 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp vote   run 3        828 req/s  p50   74.97 ms  p99  108.86 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp page   run 1        523 req/s  p50  119.87 ms  p99  159.08 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp page   run 2        523 req/s  p50  119.94 ms  p99  158.27 ms  ok 100.00%  non-2xx 0  errors 0
+php-frankenphp page   run 3        509 req/s  p50  123.28 ms  p99  162.14 ms  ok 100.00%  non-2xx 0  errors 0
+mode=throughput tag=tuned stacks=php-octane endpoints=hello post list vote page conc=64 duration=30s runs=3 knobs: FPM_CHILDREN= OCTANE_WORKERS=16 OCTANE_MAX_REQUESTS=500 RUST_DB_MAX_CONNECTIONS=10 GO_DB_MAX_CONNECTIONS=10 DB_PERSISTENT= PHP_JIT=tracing FRANKENPHP_THREADS=
+php-octane  hello  run 1       3557 req/s  p50   17.77 ms  p99   35.35 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  hello  run 2       3541 req/s  p50   17.86 ms  p99   35.32 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  hello  run 3       3515 req/s  p50   17.96 ms  p99   36.31 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  post   run 1       2125 req/s  p50   29.25 ms  p99   49.97 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  post   run 2       2156 req/s  p50   28.74 ms  p99   49.70 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  post   run 3       2149 req/s  p50   28.93 ms  p99   49.61 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  list   run 1        457 req/s  p50  137.38 ms  p99  178.87 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  list   run 2        460 req/s  p50  136.56 ms  p99  178.93 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  list   run 3        462 req/s  p50  136.26 ms  p99  177.41 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  vote   run 1       1833 req/s  p50   31.96 ms  p99   68.03 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  vote   run 2       1648 req/s  p50   33.74 ms  p99  107.05 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  vote   run 3       2010 req/s  p50   30.71 ms  p99   49.71 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  page   run 1        941 req/s  p50   66.22 ms  p99   95.63 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  page   run 2        939 req/s  p50   66.27 ms  p99   95.51 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  page   run 3        942 req/s  p50   66.06 ms  p99   94.77 ms  ok 100.00%  non-2xx 0  errors 0
+mode=throughput tag=tuned stacks=rust endpoints=hello post list vote page conc=64 duration=30s runs=3 knobs: FPM_CHILDREN= OCTANE_WORKERS=auto OCTANE_MAX_REQUESTS=500 RUST_DB_MAX_CONNECTIONS=64 GO_DB_MAX_CONNECTIONS=10 DB_PERSISTENT= PHP_JIT= FRANKENPHP_THREADS=
+rust        hello  run 1      58411 req/s  p50    1.06 ms  p99    2.17 ms  ok 100.00%  non-2xx 0  errors 0
+rust        hello  run 2      58580 req/s  p50    1.06 ms  p99    2.17 ms  ok 100.00%  non-2xx 0  errors 0
+rust        hello  run 3      58386 req/s  p50    1.07 ms  p99    2.13 ms  ok 100.00%  non-2xx 0  errors 0
+rust        post   run 1      27407 req/s  p50    2.27 ms  p99    4.04 ms  ok 100.00%  non-2xx 0  errors 0
+rust        post   run 2      27382 req/s  p50    2.28 ms  p99    4.13 ms  ok 100.00%  non-2xx 0  errors 0
+rust        post   run 3      27383 req/s  p50    2.27 ms  p99    4.11 ms  ok 100.00%  non-2xx 0  errors 0
+rust        list   run 1      10271 req/s  p50    6.11 ms  p99   10.38 ms  ok 100.00%  non-2xx 0  errors 0
+rust        list   run 2      10287 req/s  p50    6.07 ms  p99   10.30 ms  ok 100.00%  non-2xx 0  errors 0
+rust        list   run 3      10161 req/s  p50    6.17 ms  p99   10.56 ms  ok 100.00%  non-2xx 0  errors 0
+rust        vote   run 1      17026 req/s  p50    3.53 ms  p99    7.94 ms  ok 100.00%  non-2xx 0  errors 0
+rust        vote   run 2      14265 req/s  p50    3.66 ms  p99   18.04 ms  ok 100.00%  non-2xx 0  errors 0
+rust        vote   run 3      15446 req/s  p50    3.44 ms  p99   12.59 ms  ok 100.00%  non-2xx 0  errors 0
+rust        page   run 1       5848 req/s  p50   10.63 ms  p99   17.71 ms  ok 100.00%  non-2xx 0  errors 0
+rust        page   run 2       5818 req/s  p50   10.79 ms  p99   17.82 ms  ok 100.00%  non-2xx 0  errors 0
+rust        page   run 3       5846 req/s  p50   10.77 ms  p99   17.56 ms  ok 100.00%  non-2xx 0  errors 0
+mode=throughput tag=tuned stacks=go endpoints=hello post list vote page conc=64 duration=30s runs=3 knobs: FPM_CHILDREN= OCTANE_WORKERS=auto OCTANE_MAX_REQUESTS=500 RUST_DB_MAX_CONNECTIONS=10 GO_DB_MAX_CONNECTIONS=64 DB_PERSISTENT= PHP_JIT= FRANKENPHP_THREADS=
+go          hello  run 1      44154 req/s  p50    0.83 ms  p99    8.33 ms  ok 100.00%  non-2xx 0  errors 0
+go          hello  run 2      44240 req/s  p50    0.82 ms  p99    8.42 ms  ok 100.00%  non-2xx 0  errors 0
+go          hello  run 3      44332 req/s  p50    0.83 ms  p99    8.17 ms  ok 100.00%  non-2xx 0  errors 0
+go          post   run 1      23985 req/s  p50    2.26 ms  p99    8.34 ms  ok 100.00%  non-2xx 0  errors 0
+go          post   run 2      23909 req/s  p50    2.26 ms  p99    8.37 ms  ok 100.00%  non-2xx 0  errors 0
+go          post   run 3      23811 req/s  p50    2.27 ms  p99    8.50 ms  ok 100.00%  non-2xx 0  errors 0
+go          list   run 1       5233 req/s  p50   11.49 ms  p99   29.99 ms  ok 100.00%  non-2xx 0  errors 0
+go          list   run 2       5258 req/s  p50   11.42 ms  p99   30.08 ms  ok 100.00%  non-2xx 0  errors 0
+go          list   run 3       5206 req/s  p50   11.56 ms  p99   30.21 ms  ok 100.00%  non-2xx 0  errors 0
+mode=throughput tag=tuned stacks=go endpoints=hello post list vote page conc=64 duration=30s runs=3 knobs: FPM_CHILDREN= OCTANE_WORKERS=auto OCTANE_MAX_REQUESTS=500 RUST_DB_MAX_CONNECTIONS=10 GO_DB_MAX_CONNECTIONS=64 DB_PERSISTENT= PHP_JIT= FRANKENPHP_THREADS=
+go          hello  run 1      42164 req/s  p50    0.83 ms  p99    8.61 ms  ok 100.00%  non-2xx 0  errors 0
+go          hello  run 2      42603 req/s  p50    0.84 ms  p99    8.61 ms  ok 100.00%  non-2xx 0  errors 0
+go          hello  run 3      42733 req/s  p50    0.83 ms  p99    8.55 ms  ok 100.00%  non-2xx 0  errors 0
+go          post   run 1      23177 req/s  p50    2.29 ms  p99    9.55 ms  ok 100.00%  non-2xx 0  errors 0
+go          post   run 2      23182 req/s  p50    2.29 ms  p99    9.51 ms  ok 100.00%  non-2xx 0  errors 0
+go          post   run 3      23609 req/s  p50    2.24 ms  p99    9.30 ms  ok 100.00%  non-2xx 0  errors 0
+go          list   run 1       5105 req/s  p50   11.57 ms  p99   34.91 ms  ok 100.00%  non-2xx 0  errors 0
+go          list   run 2       5138 req/s  p50   11.52 ms  p99   33.72 ms  ok 100.00%  non-2xx 0  errors 0
+go          list   run 3       5147 req/s  p50   11.48 ms  p99   34.30 ms  ok 100.00%  non-2xx 0  errors 0
+go          vote   run 1      15026 req/s  p50    3.82 ms  p99   11.73 ms  ok 100.00%  non-2xx 0  errors 0
+go          vote   run 2      14888 req/s  p50    3.89 ms  p99   11.43 ms  ok 100.00%  non-2xx 0  errors 0
+go          vote   run 3      14662 req/s  p50    3.95 ms  p99   11.67 ms  ok 100.00%  non-2xx 0  errors 0
+go          page   run 1       3704 req/s  p50   15.98 ms  p99   46.49 ms  ok 100.00%  non-2xx 0  errors 0
+go          page   run 2       3632 req/s  p50   16.26 ms  p99   47.28 ms  ok 100.00%  non-2xx 0  errors 0
+go          page   run 3       3689 req/s  p50   16.09 ms  p99   46.44 ms  ok 100.00%  non-2xx 0  errors 0
+exit 0
+mode=throughput tag=stock stacks=php-octane endpoints=hello post list vote page conc=64 duration=30s runs=3 knobs: FPM_CHILDREN= OCTANE_WORKERS=auto OCTANE_MAX_REQUESTS=500 RUST_DB_MAX_CONNECTIONS=10 GO_DB_MAX_CONNECTIONS=10 DB_PERSISTENT= PHP_JIT= FRANKENPHP_THREADS=
+php-octane  hello  run 1       3371 req/s  p50   18.30 ms  p99   35.38 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  hello  run 2       3373 req/s  p50   18.39 ms  p99   34.96 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  hello  run 3       3371 req/s  p50   18.38 ms  p99   35.33 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  post   run 1       1943 req/s  p50   30.99 ms  p99   50.22 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  post   run 2       1941 req/s  p50   30.85 ms  p99   55.49 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  post   run 3       1959 req/s  p50   30.65 ms  p99   58.04 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  list   run 1        425 req/s  p50  143.16 ms  p99  187.69 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  list   run 2        425 req/s  p50  142.98 ms  p99  188.56 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  list   run 3        426 req/s  p50  143.40 ms  p99  186.42 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  vote   run 1       1487 req/s  p50   41.13 ms  p99   69.24 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  vote   run 2       1502 req/s  p50   40.62 ms  p99   68.51 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  vote   run 3       1484 req/s  p50   41.10 ms  p99   67.20 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  page   run 1        871 req/s  p50   69.41 ms  p99  106.81 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  page   run 2        866 req/s  p50   69.59 ms  p99  108.64 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  page   run 3        865 req/s  p50   69.72 ms  p99  108.66 ms  ok 100.00%  non-2xx 0  errors 0
+mode=rate tag=stock stacks=php-octane endpoints=hello post list vote page conc=64 duration=30s runs=3 knobs: FPM_CHILDREN= OCTANE_WORKERS=auto OCTANE_MAX_REQUESTS=500 RUST_DB_MAX_CONNECTIONS=10 GO_DB_MAX_CONNECTIONS=10 DB_PERSISTENT= PHP_JIT= FRANKENPHP_THREADS=
+php-octane  hello  run 1       1000 req/s  p50    1.38 ms  p99    3.13 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  post   run 1        300 req/s  p50    4.46 ms  p99    7.82 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  list   run 1        150 req/s  p50   11.88 ms  p99   24.31 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  vote   run 1        300 req/s  p50    6.34 ms  p99   11.58 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  page   run 1        200 req/s  p50    8.99 ms  p99   15.72 ms  ok 100.00%  non-2xx 0  errors 0
+mode=throughput tag=tuned stacks=php-octane endpoints=hello post list vote page conc=64 duration=30s runs=3 knobs: FPM_CHILDREN= OCTANE_WORKERS=16 OCTANE_MAX_REQUESTS=500 RUST_DB_MAX_CONNECTIONS=10 GO_DB_MAX_CONNECTIONS=10 DB_PERSISTENT= PHP_JIT=tracing FRANKENPHP_THREADS=
+php-octane  hello  run 1       3560 req/s  p50   17.66 ms  p99   36.88 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  hello  run 2       3556 req/s  p50   17.70 ms  p99   36.62 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  hello  run 3       3547 req/s  p50   17.71 ms  p99   36.81 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  post   run 1       2292 req/s  p50   26.27 ms  p99   54.30 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  post   run 2       2290 req/s  p50   26.43 ms  p99   52.41 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  post   run 3       2301 req/s  p50   26.26 ms  p99   53.52 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  list   run 1        459 req/s  p50  134.62 ms  p99  189.71 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  list   run 2        459 req/s  p50  134.65 ms  p99  189.78 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  list   run 3        460 req/s  p50  134.51 ms  p99  191.25 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  vote   run 1       2017 req/s  p50   29.97 ms  p99   53.73 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  vote   run 2       2016 req/s  p50   29.84 ms  p99   55.47 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  vote   run 3       2030 req/s  p50   29.66 ms  p99   57.33 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  page   run 1        970 req/s  p50   62.60 ms  p99  103.79 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  page   run 2        965 req/s  p50   62.80 ms  p99  105.73 ms  ok 100.00%  non-2xx 0  errors 0
+php-octane  page   run 3        959 req/s  p50   63.12 ms  p99  106.17 ms  ok 100.00%  non-2xx 0  errors 0
+exit 0

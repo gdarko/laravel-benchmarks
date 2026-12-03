@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Inter Tight"; src: url(fonts/inter-tight.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; }
+html, body { margin: 0; background: #ffffff; }
+#chart { width: 656px; padding: 28px 32px 24px; font-family: "Inter Tight", system-ui, sans-serif; color: #191919; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.01em; }
+.sub { font-size: 15px; color: #666666; margin: 0 0 18px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; margin: 0 0 14px; }
+.key { display: inline-flex; align-items: center; gap: 8px; }
+.key i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.ptitle { font: 600 15px "Inter Tight", system-ui, sans-serif; fill: #191919; }
+.pnote { font: 13px "Inter Tight", system-ui, sans-serif; fill: #666666; }
+.val { font: 500 13px "JetBrains Mono", ui-monospace, monospace; fill: #191919; }
+.foot { font-size: 13px; color: #666666; margin-top: 14px; line-height: 1.5; }
+</style></head><body><div id="chart">
+<h1>Container memory, default settings</h1><p class="sub">Resident memory of the whole app container (cgroup, excluding page cache). Lower is better.</p>
+<div class="legend"><span class="key"><i style="background:#257de0"></i>Laravel Rust</span><span class="key"><i style="background:#f47230"></i>Laravel Go</span><span class="key"><i style="background:#00b894"></i>Octane (FrankenPHP worker)</span><span class="key"><i style="background:#f2a600"></i>FrankenPHP classic</span><span class="key"><i style="background:#ee7fac"></i>nginx + PHP-FPM</span></div><div class="grid"><svg width="656" height="190" viewBox="0 0 656 190" role="img" aria-label="Idle, after start"><text x="8" y="18" class="ptitle">Idle, after start</text><line x1="8" y1="28" x2="8" y2="186" stroke="#e6e6e6" stroke-width="1"/><path d="M8,34 h72.07795542070254 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-72.07795542070254 z" fill="#257de0"/><text x="92.07795542070254" y="50.0" class="val">18 MiB</text><path d="M8,64 h15.422102929163263 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-15.422102929163263 z" fill="#f47230"/><text x="35.42210292916326" y="80.0" class="val">5 MiB</text><path d="M8,94 h548.0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-548.0 z" fill="#00b894"/><text x="568.0" y="110.0" class="val">134 MiB</text><path d="M8,124 h209.53040028007936 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-209.53040028007936 z" fill="#f2a600"/><text x="229.53040028007936" y="140.0" class="val">52 MiB</text><path d="M8,154 h215.37635663437973 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-215.37635663437973 z" fill="#ee7fac"/><text x="235.37635663437973" y="170.0" class="val">53 MiB</text></svg><svg width="656" height="190" viewBox="0 0 656 190" role="img" aria-label="Peak under load"><text x="8" y="18" class="ptitle">Peak under load</text><line x1="8" y1="28" x2="8" y2="186" stroke="#e6e6e6" stroke-width="1"/><path d="M8,34 h258.49240577536096 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-258.49240577536096 z" fill="#257de0"/><text x="278.49240577536096" y="50.0" class="val">59 MiB</text><path d="M8,64 h112.0480030001875 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-112.0480030001875 z" fill="#f47230"/><text x="132.04800300018752" y="80.0" class="val">26 MiB</text><path d="M8,94 h548.0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-548.0 z" fill="#00b894"/><text x="568.0" y="110.0" class="val">125 MiB</text><path d="M8,124 h337.6921057566098 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-337.6921057566098 z" fill="#f2a600"/><text x="357.6921057566098" y="140.0" class="val">77 MiB</text><path d="M8,154 h403.1081942621414 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-403.1081942621414 z" fill="#ee7fac"/><text x="423.1081942621414" y="170.0" class="val">92 MiB</text></svg></div>
+<p class="foot">Peak is the highest sample across all five endpoints at full load.</p>
+</div></body></html>

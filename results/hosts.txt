@@ -1,0 +1,6 @@
+lrb-app: 4 vCPU, AMD EPYC-Milan Processor
+NotSpecified  CPU @ 2.0GHz, 15 GB, kernel 6.8.0-151-generic
+lrb-db: 4 vCPU, AMD EPYC-Milan Processor
+NotSpecified  CPU @ 2.0GHz, 15 GB, kernel 6.8.0-151-generic
+lrb-load: 16 vCPU, AMD EPYC-Genoa Processor
+NotSpecified  CPU @ 2.0GHz, 30 GB, kernel 6.8.0-151-generic
