@@ -7,11 +7,11 @@ identical hardware against the same Postgres server and data. Both new framework
 The write-up is
 [Benchmarking Laravel Rust and Laravel Go against Laravel on PHP](https://darkog.com/blog/benchmarking-laravel-rust-and-go-against-laravel-on-php).
 
-- `rust-app/` is the official `laravel/rust` skeleton with a `Post` model, five endpoints and
+- `apps/rust/` is the official `laravel/rust` skeleton with a `Post` model, five endpoints and
   two Jinja views.
-- `go-app/` is the official `laravel/go` skeleton with the same model, endpoints and two
+- `apps/go/` is the official `laravel/go` skeleton with the same model, endpoints and two
   `html/template` views, which are embedded in the binary.
-- `php-app/` is a stock `laravel new` application with the same model, endpoints and the
+- `apps/php/` is a stock `laravel new` application with the same model, endpoints and the
   equivalent Blade views.
 
 Rust and Go each run as a single binary. The PHP application runs three ways, so the results
@@ -143,8 +143,8 @@ Octane's tuned pair, 16 workers with the JIT, was not swept together: each won o
 
 ### Versions
 
-The frameworks are locked: Laravel Rust 0.1.4 (`rust-app/Cargo.lock`), Laravel Go 0.1.0
-(`go-app/go.mod`), Laravel 13.45.0 and Octane 2.26.0 (`php-app/composer.lock`).
+The frameworks are locked: Laravel Rust 0.1.4 (`apps/rust/Cargo.lock`), Laravel Go 0.1.0
+(`apps/go/go.mod`), Laravel 13.45.0 and Octane 2.26.0 (`apps/php/composer.lock`).
 
 The base images are moving tags (`rust:1.100-bookworm`, `golang:1.27-bookworm`, `php:8.5-fpm`,
 `dunglas/frankenphp:1-php8.5`, `postgres:18`) and oha is `latest`, so a later run gets newer

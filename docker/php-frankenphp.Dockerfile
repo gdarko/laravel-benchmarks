@@ -11,10 +11,10 @@ COPY docker/php/Caddyfile.classic /etc/frankenphp/Caddyfile
 COPY docker/php/frankenphp-entrypoint.sh /usr/local/bin/frankenphp-entrypoint
 
 WORKDIR /app
-COPY php-app/composer.json php-app/composer.lock ./
+COPY apps/php/composer.json apps/php/composer.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction
-COPY php-app .
-COPY php-app/.env.bench .env
+COPY apps/php .
+COPY apps/php/.env.bench .env
 RUN composer dump-autoload --no-dev --classmap-authoritative \
     && php artisan optimize
 EXPOSE 8000

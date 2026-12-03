@@ -12,10 +12,10 @@ COPY docker/php/nginx.conf /etc/nginx/nginx.conf
 COPY docker/php/fpm-entrypoint.sh /usr/local/bin/fpm-entrypoint
 
 WORKDIR /app
-COPY php-app/composer.json php-app/composer.lock ./
+COPY apps/php/composer.json apps/php/composer.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction
-COPY php-app .
-COPY php-app/.env.bench .env
+COPY apps/php .
+COPY apps/php/.env.bench .env
 RUN composer dump-autoload --no-dev --classmap-authoritative \
     && php artisan optimize \
     && chown -R www-data:www-data storage bootstrap/cache

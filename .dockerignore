@@ -4,8 +4,8 @@
 **/.env
 **/.git
 results
-php-app/storage/logs/*
-php-app/storage/framework/cache/data/*
-php-app/storage/framework/sessions/*
-php-app/storage/framework/views/*
-php-app/bootstrap/cache/*.php
+apps/php/storage/logs/*
+apps/php/storage/framework/cache/data/*
+apps/php/storage/framework/sessions/*
+apps/php/storage/framework/views/*
+apps/php/bootstrap/cache/*.php
