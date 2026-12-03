@@ -1,0 +1,14 @@
+{{template "layouts.app" .}}
+
+{{define "title"}}Latest posts{{end}}
+
+{{define "content"}}
+    <h1>Latest posts</h1>
+    {{range .Posts}}
+        <article id="post-{{.ID}}">
+            <h2>{{.Title}}</h2>
+            <p class="meta">By {{.User.Name}} &middot; {{.Votes}} votes</p>
+            <p>{{.Body}}</p>
+        </article>
+    {{end}}
+{{end}}
