@@ -1,0 +1,3 @@
+CREATE DATABASE bench_rust;
+CREATE DATABASE bench_go;
+CREATE DATABASE bench_php;

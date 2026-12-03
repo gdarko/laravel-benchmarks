@@ -1,0 +1,11 @@
+# Postgres on its own host. Host networking keeps Docker's NAT out of the path, and Postgres
+# listens only on DB_IP, the address the app host reaches it on. Make that a private address,
+# or firewall port 5432 to the app host: the credentials here are deliberately trivial.
+name: lrb
+services:
+  db:
+    network_mode: host
+    command: >
+      postgres -c listen_addresses=${DB_IP:?set DB_IP}
+               -c shared_buffers=2GB -c effective_cache_size=6GB -c max_connections=400
+               -c work_mem=16MB -c random_page_cost=1.1

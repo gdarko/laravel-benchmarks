@@ -1,0 +1,12 @@
+# Benchmark topology: the app host talks to a separate database host over the private network.
+# Host networking takes Docker's NAT and userland proxy out of the request path for every stack.
+name: lrb
+x-net: &net
+  network_mode: host
+  extra_hosts: ["db:${DB_IP:?set DB_IP}", "app:127.0.0.1"]
+services:
+  rust: *net
+  go: *net
+  php-fpm: *net
+  php-frankenphp: *net
+  php-octane: *net

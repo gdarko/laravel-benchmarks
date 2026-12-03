@@ -1,0 +1,14 @@
+name: lrb
+services:
+  db:
+    image: postgres:18
+    container_name: lrb-db
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: bench
+    command: >
+      postgres -c shared_buffers=2GB -c effective_cache_size=6GB -c max_connections=400
+               -c work_mem=16MB -c random_page_cost=1.1
+    volumes:
+      - ./docker/db-init.sql:/docker-entrypoint-initdb.d/init.sql:ro

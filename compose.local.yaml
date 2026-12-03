@@ -1,0 +1,13 @@
+# Everything on one machine, for smoke-testing the harness. Not for numbers.
+name: lrb
+x-net: &net
+  networks: { default: { aliases: [app] } }
+  ports: ["8000:8000"]
+services:
+  db:
+    command: postgres -c max_connections=400
+  rust: *net
+  go: *net
+  php-fpm: *net
+  php-frankenphp: *net
+  php-octane: *net

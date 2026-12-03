@@ -1,0 +1,82 @@
+# The three stacks under test. Only one runs at a time; they share port 8000 and the
+# `lrb.role=app` label so the harness addresses whichever is up the same way.
+name: lrb
+
+x-app: &app
+  restart: "no"
+  labels: { lrb.role: app }
+  ulimits: { nofile: { soft: 65535, hard: 65535 } }
+
+services:
+  rust:
+    <<: *app
+    profiles: [rust]
+    image: lrb-rust
+    build: { context: ., dockerfile: docker/rust.Dockerfile }
+    environment:
+      APP_NAME: Bench
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: base64:pIS0HLYfm6ZPxA7qHDED5YKfvLIduPORpxKtXBdIkdQ=
+      APP_URL: http://app:8000
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "8000"
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: warn
+      DB_CONNECTION: postgres
+      DATABASE_URL: postgres://bench:bench@db/bench_rust
+      DB_MAX_CONNECTIONS: ${RUST_DB_MAX_CONNECTIONS:-10}
+      SESSION_DRIVER: cookie
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+
+  go:
+    <<: *app
+    profiles: [go]
+    image: lrb-go
+    build: { context: ., dockerfile: docker/go.Dockerfile }
+    environment:
+      APP_NAME: Bench
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: base64:sGFVOD6WGj5OuqaP6012DFy3QsZi096Acw3HxRy/9q4=
+      APP_URL: http://app:8000
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "8000"
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: warn
+      DATABASE_URL: postgres://bench:bench@db/bench_go
+      DB_MAX_CONNECTIONS: ${GO_DB_MAX_CONNECTIONS:-10}
+      SESSION_DRIVER: cookie
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+
+  php-fpm:
+    <<: *app
+    profiles: [php-fpm]
+    image: lrb-php-fpm
+    build: { context: ., dockerfile: docker/php-fpm.Dockerfile }
+    environment:
+      FPM_CHILDREN: ${FPM_CHILDREN:-}
+      DB_PERSISTENT: ${DB_PERSISTENT:-}
+      PHP_JIT: ${PHP_JIT:-}
+
+  php-frankenphp:
+    <<: *app
+    profiles: [php-frankenphp]
+    image: lrb-php-frankenphp
+    build: { context: ., dockerfile: docker/php-frankenphp.Dockerfile }
+    environment:
+      FRANKENPHP_THREADS: ${FRANKENPHP_THREADS:-}
+      DB_PERSISTENT: ${DB_PERSISTENT:-}
+      PHP_JIT: ${PHP_JIT:-}
+
+  php-octane:
+    <<: *app
+    profiles: [php-octane]
+    image: lrb-php-octane
+    build: { context: ., dockerfile: docker/php-octane.Dockerfile }
+    environment:
+      OCTANE_WORKERS: ${OCTANE_WORKERS:-auto}
+      OCTANE_MAX_REQUESTS: ${OCTANE_MAX_REQUESTS:-500}
+      PHP_JIT: ${PHP_JIT:-}

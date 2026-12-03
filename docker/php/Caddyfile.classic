@@ -1,0 +1,15 @@
+{
+	admin off
+	auto_https off
+	frankenphp {
+		num_threads {$FRANKENPHP_THREADS}
+	}
+}
+
+:8000 {
+	log {
+		output discard
+	}
+	root * /app/public
+	php_server
+}
