@@ -9,7 +9,7 @@ TAG=stock bench/run.sh throughput
 TAG=stock bench/run.sh rate
 TAG=stock bench/run.sh coldstart
 
-# 2. Tuned: the best setting the sweep found for each stack (see results/sweep).
+# 2. Tuned: the best setting the sweep found for each stack (see results/raw/sweep).
 TAG=tuned FPM_CHILDREN=16 DB_PERSISTENT=1 PHP_JIT=tracing bench/run.sh throughput php-fpm
 TAG=tuned FRANKENPHP_THREADS=${TUNED_FRANKENPHP_THREADS:-16} DB_PERSISTENT=1 PHP_JIT=tracing bench/run.sh throughput php-frankenphp
 TAG=tuned OCTANE_WORKERS=16 PHP_JIT=tracing bench/run.sh throughput php-octane

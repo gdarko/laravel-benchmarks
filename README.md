@@ -1,8 +1,11 @@
 # Laravel benchmarks: Rust, Go and PHP
 
 The same small application written three times, in [Laravel Rust](https://laravel.com/rust)
-(0.1.4, beta), [Laravel Go](https://laravel.com/go) (0.1.0, beta) and Laravel 13 on PHP 8.5,
-measured on identical hardware against the same Postgres server and data.
+(0.1.4), [Laravel Go](https://laravel.com/go) (0.1.0) and Laravel 13 on PHP 8.5, measured on
+identical hardware against the same Postgres server and data. Both new frameworks are pre-1.0.
+
+The write-up is
+[Benchmarking Laravel Rust and Laravel Go against Laravel on PHP](https://darkog.com/blog/benchmarking-laravel-rust-and-go-against-laravel-on-php).
 
 - `rust-app/` is the official `laravel/rust` skeleton with a `Post` model, five endpoints and
   two Jinja views.
@@ -24,6 +27,9 @@ separate what the PHP server contributes from what the framework does:
 
 All PHP stacks run with opcache on, timestamp validation off, and `php artisan optimize`.
 
+All three skeletons keep sessions in the database by default. Here all three run with
+`SESSION_DRIVER=cookie`, so the `page` endpoint makes no extra queries for its session.
+
 ## Endpoints
 
 | Name | Route | Work |
@@ -36,6 +42,28 @@ All PHP stacks run with opcache on, timestamp validation off, and `php artisan o
 
 Each framework creates its schema with its own migrations. `bench/seed.sql` then loads the same
 1,000 users and 10,000 posts into each of the three databases.
+
+## Results
+
+Requests per second with default settings, the median of three 30 s runs at 64 connections:
+
+| Endpoint | rust | go | php-octane | php-frankenphp | php-fpm |
+|---|---:|---:|---:|---:|---:|
+| hello | 58,231 | 44,587 | 3,371 | 1,437 | 1,697 |
+| post | 25,601 | 20,828 | 1,943 | 358 | 424 |
+| list | 9,436 | 4,920 | 425 | 214 | 250 |
+| vote | 8,599 | 7,156 | 1,487 | 342 | 413 |
+| page | 5,743 | 3,474 | 866 | 286 | 336 |
+
+<img src="results/charts/throughput-stock.png" width="640" alt="Requests per second with default settings, five stacks on five endpoints">
+
+The rest is in `results/`:
+
+- `stock/summary.md` and `tuned/summary.md`: throughput, latency and CPU at a fixed rate, memory
+  and cold starts
+- `charts/`: the throughput and memory charts for both tiers
+- `raw/`: every oha report and cgroup sample log, including the tuning sweep
+- `hosts.txt` and `full-run.log`: the hardware and the console output of the published run
 
 ## Hosts
 
@@ -100,7 +128,8 @@ be compressing every response. Octane's first run, with compression on, is kept 
 ### Tuning knobs
 
 The `stock` tier uses defaults. The `tuned` tier uses the best value each stack got in a short
-sweep (`results/raw/sweep`):
+sweep (`results/raw/sweep`). The sweep was one 30 s run per setting on two or three endpoints.
+Octane's tuned pair, 16 workers with the JIT, was not swept together: each won on its own.
 
 | Knob | Stack | Default | Tuned |
 |---|---|---|---|
@@ -111,3 +140,17 @@ sweep (`results/raw/sweep`):
 | `FRANKENPHP_THREADS` | php-frankenphp | 2 × vCPU | 16 |
 | `RUST_DB_MAX_CONNECTIONS` | rust | 10 | 64 |
 | `GO_DB_MAX_CONNECTIONS` | go | 10 | 64 |
+
+### Versions
+
+The frameworks are locked: Laravel Rust 0.1.4 (`rust-app/Cargo.lock`), Laravel Go 0.1.0
+(`go-app/go.mod`), Laravel 13.45.0 and Octane 2.26.0 (`php-app/composer.lock`).
+
+The base images are moving tags (`rust:1.100-bookworm`, `golang:1.27-bookworm`, `php:8.5-fpm`,
+`dunglas/frankenphp:1-php8.5`, `postgres:18`) and oha is `latest`, so a later run gets newer
+patch releases. The published run was built and measured on 2 December 2026. Set `OHA_IMAGE` to
+pin oha for `bench/run.sh`.
+
+## License
+
+MIT, see `LICENSE`. The three applications start from Laravel's MIT-licensed skeletons.
